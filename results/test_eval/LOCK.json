@@ -1,0 +1,6 @@
+{
+  "run_name": "effb0_cw_s42",
+  "checkpoint": "models\\effb0_cw_s42\\best.pt",
+  "checkpoint_sha256": "7cb63f9129665cdf5a3f10b3893a8a7cf0b917bc7e9871232a22974d25d8769b",
+  "timestamp_utc": "2026-12-08T16:23:41.695592+00:00"
+}

@@ -1,0 +1,7 @@
+,Fetal abdomen,Fetal brain,Fetal femur,Fetal thorax,Maternal cervix,Other
+Fetal abdomen,86,0,0,2,0,0
+Fetal brain,1,419,0,0,1,0
+Fetal femur,0,0,127,0,0,4
+Fetal thorax,0,0,0,229,0,8
+Maternal cervix,0,0,0,0,205,0
+Other,13,4,23,13,1,540

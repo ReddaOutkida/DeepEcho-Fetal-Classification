@@ -1,0 +1,133 @@
+{
+  "args": {
+    "model": "efficientnet_b0",
+    "epochs": 15,
+    "batch_size": 32,
+    "lr": 0.0003,
+    "weight_decay": 0.0001,
+    "patience": 5,
+    "seed": 42,
+    "class_weights": false,
+    "hflip": false,
+    "crop_scale_min": 0.8,
+    "no_aug": false,
+    "num_workers": 4,
+    "subset": null,
+    "run_name": "effb0_nocw_s42",
+    "no_pretrained": false,
+    "split_csv": "results/split/split.csv",
+    "cache_path": "data/processed/cache_240x336.npy",
+    "weights_json": "results/split/class_weights.json"
+  },
+  "git_commit": "6b39fc703be5d5ddd4cb6eaf04b38eb143d1baaf",
+  "git_dirty": false,
+  "python": "3.13.16",
+  "torch": "2.11.0+cu130",
+  "torchvision": "0.26.0+cu130",
+  "numpy": "2.1.3",
+  "pandas": "2.3.3",
+  "scikit_learn": "1.6.1",
+  "device": "cuda",
+  "gpu_name": "Tesla T4",
+  "param_counts": {
+    "total": 4015234,
+    "trainable": 4015234
+  },
+  "cache_sha256": "c33852d9b70da3944f5cca25908c27e559327045e2bfe93426d7e7b15a69149e",
+  "split_sha256": "15506195abec1c82bf41ae091f4ea410a76cbb5d1a5815abd8169e43d2e970a1",
+  "best_epoch": 11,
+  "best_val_metrics": {
+    "accuracy": 0.9588075880758807,
+    "balanced_accuracy": 0.9574119262382843,
+    "macro_f1": 0.9536377102537287,
+    "per_class": {
+      "Fetal abdomen": {
+        "precision": 0.9105691056910569,
+        "recall": 0.9333333333333333,
+        "f1": 0.9218106995884774,
+        "support": 120
+      },
+      "Fetal brain": {
+        "precision": 0.9917864476386037,
+        "recall": 0.9917864476386037,
+        "f1": 0.9917864476386037,
+        "support": 487
+      },
+      "Fetal femur": {
+        "precision": 0.898876404494382,
+        "recall": 0.9248554913294798,
+        "f1": 0.9116809116809117,
+        "support": 173
+      },
+      "Fetal thorax": {
+        "precision": 0.953307392996109,
+        "recall": 0.9683794466403162,
+        "f1": 0.9607843137254902,
+        "support": 253
+      },
+      "Maternal cervix": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 230
+      },
+      "Other": {
+        "precision": 0.9456140350877194,
+        "recall": 0.9261168384879725,
+        "f1": 0.9357638888888888,
+        "support": 582
+      }
+    },
+    "confusion_matrix": [
+      [
+        112,
+        0,
+        0,
+        0,
+        0,
+        8
+      ],
+      [
+        1,
+        483,
+        0,
+        1,
+        0,
+        2
+      ],
+      [
+        0,
+        0,
+        160,
+        0,
+        0,
+        13
+      ],
+      [
+        0,
+        0,
+        0,
+        245,
+        0,
+        8
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        230,
+        0
+      ],
+      [
+        10,
+        4,
+        18,
+        11,
+        0,
+        539
+      ]
+    ]
+  },
+  "total_training_seconds": 574.732
+}

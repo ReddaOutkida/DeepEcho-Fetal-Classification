@@ -1,0 +1,22 @@
+{
+  "split": "val",
+  "n_images": 1845,
+  "onnx_file": "models\\fetal_planes_effb0.onnx",
+  "ort_providers": [
+    "CPUExecutionProvider"
+  ],
+  "max_abs_logit_diff": 0.0016193389892578125,
+  "mean_abs_logit_diff": 2.6625841201166622e-05,
+  "max_abs_prob_diff": 0.0002688765525817871,
+  "n_class_disagreements": 0,
+  "disagreement_images": [],
+  "pytorch_val_macro_f1": 0.9509256071918305,
+  "ort_val_macro_f1": 0.9509256071918305,
+  "pytorch_val_balanced_acc": 0.9617505669876188,
+  "ort_val_balanced_acc": 0.9617505669876188,
+  "pytorch_val_accuracy": 0.9555555555555556,
+  "ort_val_accuracy": 0.9555555555555556,
+  "ort_b1_vs_b32_max_abs_logit_diff_first64": 0.0,
+  "ort_cpu_batch32_seconds": 46.54938609999954,
+  "ort_cpu_batch32_img_per_s_local_cpu": 39.63532399839787
+}

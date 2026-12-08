@@ -1,0 +1,234 @@
+{
+  "run_name": "effb0_cw_s42",
+  "split": "val",
+  "metrics": {
+    "accuracy": 0.9555555555555556,
+    "balanced_accuracy": 0.9617505669876188,
+    "macro_f1": 0.9509256071918305,
+    "per_class": {
+      "Fetal abdomen": {
+        "precision": 0.8854961832061069,
+        "recall": 0.9666666666666667,
+        "f1": 0.9243027888446215,
+        "support": 120,
+        "roc_auc_ovr": 0.9964444444444445,
+        "avg_precision_ovr": 0.932562183076192
+      },
+      "Fetal brain": {
+        "precision": 0.9897750511247444,
+        "recall": 0.9938398357289527,
+        "f1": 0.9918032786885246,
+        "support": 487,
+        "roc_auc_ovr": 0.9964602492492585,
+        "avg_precision_ovr": 0.9899222314852583
+      },
+      "Fetal femur": {
+        "precision": 0.8723404255319149,
+        "recall": 0.9479768786127167,
+        "f1": 0.9085872576177285,
+        "support": 173,
+        "roc_auc_ovr": 0.9848300467406037,
+        "avg_precision_ovr": 0.9480074856112339
+      },
+      "Fetal thorax": {
+        "precision": 0.9490196078431372,
+        "recall": 0.9565217391304348,
+        "f1": 0.952755905511811,
+        "support": 253,
+        "roc_auc_ovr": 0.9981776471289253,
+        "avg_precision_ovr": 0.9868752151937585
+      },
+      "Maternal cervix": {
+        "precision": 0.9956709956709957,
+        "recall": 1.0,
+        "f1": 0.9978308026030369,
+        "support": 230,
+        "roc_auc_ovr": 1.0,
+        "avg_precision_ovr": 0.9999999999999999
+      },
+      "Other": {
+        "precision": 0.956442831215971,
+        "recall": 0.9054982817869416,
+        "f1": 0.9302736098852604,
+        "support": 582,
+        "roc_auc_ovr": 0.9816683127773559,
+        "avg_precision_ovr": 0.9618073241906406
+      }
+    },
+    "confusion_matrix": [
+      [
+        116,
+        0,
+        0,
+        0,
+        0,
+        4
+      ],
+      [
+        1,
+        484,
+        0,
+        0,
+        0,
+        2
+      ],
+      [
+        0,
+        0,
+        164,
+        0,
+        0,
+        9
+      ],
+      [
+        2,
+        0,
+        0,
+        242,
+        0,
+        9
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        230,
+        0
+      ],
+      [
+        12,
+        5,
+        24,
+        13,
+        1,
+        527
+      ]
+    ]
+  },
+  "bootstrap": {
+    "n_boot": 2000,
+    "n_patients": 258,
+    "macro_f1_ci95": [
+      0.9389711517095358,
+      0.9616042498447859
+    ],
+    "balanced_accuracy_ci95": [
+      0.9508480022485243,
+      0.9714988672567966
+    ],
+    "accuracy_ci95": [
+      0.9440733585279246,
+      0.9661248221700872
+    ],
+    "per_class_recall_ci95": {
+      "Fetal abdomen": [
+        0.936,
+        0.992
+      ],
+      "Fetal brain": [
+        0.9862724794059636,
+        1.0
+      ],
+      "Fetal femur": [
+        0.9149973404255319,
+        0.976878612716763
+      ],
+      "Fetal thorax": [
+        0.9261924285909526,
+        0.9820679483509842
+      ],
+      "Maternal cervix": [
+        1.0,
+        1.0
+      ],
+      "Other": [
+        0.8665155220632116,
+        0.9344535753880266
+      ]
+    },
+    "per_class_f1_ci95": {
+      "Fetal abdomen": [
+        0.8906042729591837,
+        0.9557539894089633
+      ],
+      "Fetal brain": [
+        0.9849243523652746,
+        0.997212573074642
+      ],
+      "Fetal femur": [
+        0.8756149997932774,
+        0.9393939393939394
+      ],
+      "Fetal thorax": [
+        0.9311580965780158,
+        0.9723827045925414
+      ],
+      "Maternal cervix": [
+        0.9925187032418953,
+        1.0
+      ],
+      "Other": [
+        0.8989549521402779,
+        0.9510362485211371
+      ]
+    },
+    "zero_true_sample_resamples": {
+      "Fetal abdomen": 0,
+      "Fetal brain": 0,
+      "Fetal femur": 0,
+      "Fetal thorax": 0,
+      "Maternal cervix": 0,
+      "Other": 0
+    }
+  },
+  "calibration": {
+    "nll": 0.2518199384212494,
+    "ece_15bins": 0.038718916568652714,
+    "mean_confidence": 0.9894526600837708,
+    "accuracy": 0.9555555555555556
+  },
+  "n_errors": 82,
+  "top10_error_patients": [
+    {
+      "Patient_num": 854,
+      "n_errors": 7
+    },
+    {
+      "Patient_num": 855,
+      "n_errors": 3
+    },
+    {
+      "Patient_num": 896,
+      "n_errors": 3
+    },
+    {
+      "Patient_num": 1592,
+      "n_errors": 3
+    },
+    {
+      "Patient_num": 1612,
+      "n_errors": 3
+    },
+    {
+      "Patient_num": 1648,
+      "n_errors": 3
+    },
+    {
+      "Patient_num": 802,
+      "n_errors": 2
+    },
+    {
+      "Patient_num": 810,
+      "n_errors": 2
+    },
+    {
+      "Patient_num": 885,
+      "n_errors": 2
+    },
+    {
+      "Patient_num": 972,
+      "n_errors": 2
+    }
+  ]
+}
