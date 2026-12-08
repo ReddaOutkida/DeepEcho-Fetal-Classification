@@ -1,0 +1,120 @@
+{
+  "git_commit": "51eeaca7b258d62a416ebdc7c44624b730c9d2f6",
+  "git_dirty": false,
+  "gpu_name": "Tesla T4",
+  "versions": {
+    "torch": "2.11.0+cu130",
+    "onnxruntime": "1.32.0",
+    "tensorrt": "11.5.0.63"
+  },
+  "checkpoint_sha256": "7cb63f9129665cdf5a3f10b3893a8a7cf0b917bc7e9871232a22974d25d8769b",
+  "onnx_sha256": "ff375848be5b5e42bed5a526b102970dc4c6e4c5710eb7d333ed6a67418a1ec4",
+  "engines": {
+    "fp32": {
+      "build_seconds": 115.82881524899994,
+      "size_bytes": 18107692,
+      "mode": "fp32"
+    },
+    "fp16": {
+      "build_seconds": 75.43695818099991,
+      "size_bytes": 10074244,
+      "mode": "onnxconverter_common.float16"
+    }
+  },
+  "val_parity": [
+    {
+      "backend": "PyTorch FP32 (GPU)",
+      "val_macro_f1": 0.9509256071918305,
+      "val_balanced_acc": 0.9617505669876188,
+      "val_accuracy": 0.9555555555555556,
+      "max_abs_logit_diff_vs_pt": 0.0,
+      "mean_abs_logit_diff_vs_pt": 0.0,
+      "max_abs_prob_diff_vs_pt": 0.0,
+      "class_disagreements_vs_pt": 0
+    },
+    {
+      "backend": "ONNX Runtime GPU",
+      "val_macro_f1": 0.9509256071918305,
+      "val_balanced_acc": 0.9617505669876188,
+      "val_accuracy": 0.9555555555555556,
+      "max_abs_logit_diff_vs_pt": 5.054473876953125e-05,
+      "mean_abs_logit_diff_vs_pt": 4.524473297351506e-06,
+      "max_abs_prob_diff_vs_pt": 1.2516975402832031e-05,
+      "class_disagreements_vs_pt": 0
+    },
+    {
+      "backend": "TensorRT FP32",
+      "val_macro_f1": 0.9509256071918305,
+      "val_balanced_acc": 0.9617505669876188,
+      "val_accuracy": 0.9555555555555556,
+      "max_abs_logit_diff_vs_pt": 5.340576171875e-05,
+      "mean_abs_logit_diff_vs_pt": 4.5244705688674e-06,
+      "max_abs_prob_diff_vs_pt": 1.0579824447631836e-05,
+      "class_disagreements_vs_pt": 0
+    },
+    {
+      "backend": "TensorRT FP16",
+      "val_macro_f1": 0.9509256071918305,
+      "val_balanced_acc": 0.9617505669876188,
+      "val_accuracy": 0.9555555555555556,
+      "max_abs_logit_diff_vs_pt": 0.22220230102539062,
+      "mean_abs_logit_diff_vs_pt": 0.01381874829530716,
+      "max_abs_prob_diff_vs_pt": 0.022841811180114746,
+      "class_disagreements_vs_pt": 0
+    }
+  ],
+  "latency": [
+    {
+      "backend": "PyTorch FP32 (GPU)",
+      "e2e_b1_mean_ms": 9.085647121997681,
+      "e2e_b1_p50_ms": 8.917046500073411,
+      "e2e_b1_p95_ms": 9.894953200080181,
+      "e2e_b1_fps": 110.06370669832133,
+      "e2e_b32_img_s": 523.7582414553232,
+      "e2e_b32_ms_per_img": 1.9092778325003223,
+      "gpu_b1_mean_ms": 8.858920149999449,
+      "gpu_b1_p50_ms": 8.64251550001427,
+      "gpu_b1_fps": 112.88057495360337,
+      "gpu_b32_img_s": 546.6123210052002
+    },
+    {
+      "backend": "ONNX Runtime GPU",
+      "e2e_b1_mean_ms": 2.3524437499982014,
+      "e2e_b1_p50_ms": 2.324181499943734,
+      "e2e_b1_p95_ms": 2.5000886999805516,
+      "e2e_b1_fps": 425.08986665494746,
+      "e2e_b32_img_s": 531.3030576096205,
+      "e2e_b32_ms_per_img": 1.8821649634374182,
+      "gpu_b1_mean_ms": 2.2596340119985143,
+      "gpu_b1_p50_ms": 2.189158499959376,
+      "gpu_b1_fps": 442.54954328447127,
+      "gpu_b32_img_s": 554.8289820555216
+    },
+    {
+      "backend": "TensorRT FP32",
+      "e2e_b1_mean_ms": 3.2832163940024657,
+      "e2e_b1_p50_ms": 3.279363000046942,
+      "e2e_b1_p95_ms": 3.352151649960433,
+      "e2e_b1_fps": 304.57937582997124,
+      "e2e_b32_img_s": 744.5097863767065,
+      "e2e_b32_ms_per_img": 1.3431656887502896,
+      "gpu_b1_mean_ms": 2.9568018699937966,
+      "gpu_b1_p50_ms": 2.953648499897099,
+      "gpu_b1_fps": 338.20324931074873,
+      "gpu_b32_img_s": 825.1706298528725
+    },
+    {
+      "backend": "TensorRT FP16",
+      "e2e_b1_mean_ms": 1.7061577259969454,
+      "e2e_b1_p50_ms": 1.6931149998526962,
+      "e2e_b1_p95_ms": 1.7823212998791857,
+      "e2e_b1_fps": 586.1122830339018,
+      "e2e_b32_img_s": 1628.7655037759823,
+      "e2e_b32_ms_per_img": 0.6139619225000104,
+      "gpu_b1_mean_ms": 1.3475823580060933,
+      "gpu_b1_p50_ms": 1.3381085000219173,
+      "gpu_b1_fps": 742.0696731883739,
+      "gpu_b32_img_s": 2086.461228050357
+    }
+  ]
+}

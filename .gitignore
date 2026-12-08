@@ -22,6 +22,7 @@ __pycache__/
 *.py[cod]
 .ipynb_checkpoints/
 .env
+NotebookRuns/
 
 # Assessment PDF (kept locally only)
 docs/*.pdf
