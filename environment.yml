@@ -1,0 +1,19 @@
+# Exact package versions will be pinned after the final run.
+name: fetal-planes
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.10
+  - pip
+  - numpy
+  - pandas
+  - scikit-learn
+  - matplotlib
+  - pillow
+  - tqdm
+  - pyyaml
+  - pip:
+    - torch
+    - torchvision
+  # onnx and onnxruntime will be added in a later step; versions will be pinned after the final run.

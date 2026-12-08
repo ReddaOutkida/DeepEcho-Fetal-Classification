@@ -1,0 +1,4 @@
+split,rgba_count,split_total,pct_of_split
+train,30,8879,0.3379
+val,9,1845,0.4878
+test,6,1676,0.358

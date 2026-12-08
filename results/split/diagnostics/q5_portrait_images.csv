@@ -1,0 +1,16 @@
+Image_name,split,Plane,US_Machine,resolution,aspect_ratio
+Patient00001_Plane1_6_of_15,train,Other,Aloka,325x381,0.8530183727034121
+Patient00001_Plane1_7_of_15,train,Other,Aloka,325x381,0.8530183727034121
+Patient00002_Plane1_10_of_20,train,Other,Aloka,325x381,0.8530183727034121
+Patient00002_Plane1_11_of_20,train,Other,Aloka,325x381,0.8530183727034121
+Patient00002_Plane1_12_of_20,train,Other,Aloka,325x381,0.8530183727034121
+Patient00018_Plane1_5_of_14,train,Other,Aloka,325x381,0.8530183727034121
+Patient00018_Plane1_6_of_14,train,Other,Aloka,325x381,0.8530183727034121
+Patient00025_Plane1_6_of_15,train,Other,Aloka,325x381,0.8530183727034121
+Patient00025_Plane1_7_of_15,train,Other,Aloka,325x381,0.8530183727034121
+Patient00027_Plane1_5_of_14,test,Other,Aloka,325x381,0.8530183727034121
+Patient00027_Plane1_6_of_14,test,Other,Aloka,325x381,0.8530183727034121
+Patient00721_Plane1_1_of_10,train,Other,Aloka,280x392,0.7142857142857143
+Patient01078_Plane1_2_of_5,train,Other,Aloka,280x392,0.7142857142857143
+Patient01078_Plane1_5_of_5,train,Other,Aloka,280x392,0.7142857142857143
+Patient01198_Plane1_7_of_9,train,Other,Aloka,280x448,0.625

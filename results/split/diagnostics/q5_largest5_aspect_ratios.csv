@@ -1,0 +1,6 @@
+Image_name,split,Plane,US_Machine,resolution,aspect_ratio
+Patient01445_Plane1_6_of_11,train,Other,Voluson S10,922x389,2.3701799485861184
+Patient01648_Plane6_1_of_2,val,Fetal thorax,Voluson E6,961x443,2.1693002257336342
+Patient01652_Plane2_1_of_2,train,Fetal abdomen,Voluson E6,961x443,2.1693002257336342
+Patient01652_Plane2_2_of_2,train,Fetal abdomen,Voluson E6,961x443,2.1693002257336342
+Patient00108_Plane4_1_of_1,test,Maternal cervix,Voluson E6,1605x787,2.0393900889453622

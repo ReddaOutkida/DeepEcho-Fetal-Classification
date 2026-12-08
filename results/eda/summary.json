@@ -1,0 +1,303 @@
+{
+  "metadata": {
+    "csv_shape": [
+      12400,
+      6
+    ],
+    "dtypes": {
+      "Image_name": "object",
+      "Patient_num": "int64",
+      "Plane": "object",
+      "Brain_plane": "object",
+      "Operator": "object",
+      "US_Machine": "object"
+    },
+    "missing_values": {
+      "Image_name": 0,
+      "Patient_num": 0,
+      "Plane": 0,
+      "Brain_plane": 0,
+      "Operator": 0,
+      "US_Machine": 0
+    },
+    "duplicate_image_names": 0,
+    "unique_patients": 1792,
+    "value_counts": {
+      "Plane": {
+        "Other": 4213,
+        "Fetal brain": 3092,
+        "Fetal thorax": 1718,
+        "Maternal cervix": 1626,
+        "Fetal femur": 1040,
+        "Fetal abdomen": 711
+      },
+      "Brain_plane": {
+        "Not A Brain": 9308,
+        "Trans-thalamic": 1638,
+        "Trans-cerebellum": 714,
+        "Trans-ventricular": 597,
+        "Other": 143
+      },
+      "Operator": {
+        "Other": 3613,
+        "Op. 3": 3560,
+        "Op. 1": 2792,
+        "Op. 2": 2435
+      },
+      "US_Machine": {
+        "Voluson E6": 5862,
+        "Aloka": 5114,
+        "Voluson S10": 1082,
+        "Other": 342
+      }
+    },
+    "images_per_patient": {
+      "count": 1792.0,
+      "mean": 6.919642857142857,
+      "std": 8.400713476766176,
+      "min": 1.0,
+      "25%": 1.0,
+      "50%": 4.0,
+      "75%": 10.0,
+      "max": 88.0
+    },
+    "distinct_planes_per_patient": {
+      "1": 723,
+      "2": 188,
+      "3": 256,
+      "4": 266,
+      "5": 248,
+      "6": 111
+    },
+    "patients_with_multiple_us_machines": 6,
+    "crosstabs": {
+      "US_Machine": {
+        "counts": {
+          "Aloka": {
+            "Fetal abdomen": 212,
+            "Fetal brain": 640,
+            "Fetal femur": 294,
+            "Fetal thorax": 291,
+            "Maternal cervix": 610,
+            "Other": 3067
+          },
+          "Other": {
+            "Fetal abdomen": 35,
+            "Fetal brain": 127,
+            "Fetal femur": 49,
+            "Fetal thorax": 29,
+            "Maternal cervix": 86,
+            "Other": 16
+          },
+          "Voluson E6": {
+            "Fetal abdomen": 366,
+            "Fetal brain": 2064,
+            "Fetal femur": 623,
+            "Fetal thorax": 1324,
+            "Maternal cervix": 897,
+            "Other": 588
+          },
+          "Voluson S10": {
+            "Fetal abdomen": 98,
+            "Fetal brain": 261,
+            "Fetal femur": 74,
+            "Fetal thorax": 74,
+            "Maternal cervix": 33,
+            "Other": 542
+          }
+        },
+        "row_pct": {
+          "Aloka": {
+            "Fetal abdomen": 29.8172,
+            "Fetal brain": 20.6986,
+            "Fetal femur": 28.2692,
+            "Fetal thorax": 16.9383,
+            "Maternal cervix": 37.5154,
+            "Other": 72.7985
+          },
+          "Other": {
+            "Fetal abdomen": 4.9226,
+            "Fetal brain": 4.1074,
+            "Fetal femur": 4.7115,
+            "Fetal thorax": 1.688,
+            "Maternal cervix": 5.2891,
+            "Other": 0.3798
+          },
+          "Voluson E6": {
+            "Fetal abdomen": 51.4768,
+            "Fetal brain": 66.7529,
+            "Fetal femur": 59.9038,
+            "Fetal thorax": 77.0664,
+            "Maternal cervix": 55.1661,
+            "Other": 13.9568
+          },
+          "Voluson S10": {
+            "Fetal abdomen": 13.7834,
+            "Fetal brain": 8.4411,
+            "Fetal femur": 7.1154,
+            "Fetal thorax": 4.3073,
+            "Maternal cervix": 2.0295,
+            "Other": 12.8649
+          }
+        }
+      },
+      "Operator": {
+        "counts": {
+          "Op. 1": {
+            "Fetal abdomen": 175,
+            "Fetal brain": 863,
+            "Fetal femur": 337,
+            "Fetal thorax": 586,
+            "Maternal cervix": 528,
+            "Other": 303
+          },
+          "Op. 2": {
+            "Fetal abdomen": 131,
+            "Fetal brain": 869,
+            "Fetal femur": 177,
+            "Fetal thorax": 694,
+            "Maternal cervix": 311,
+            "Other": 253
+          },
+          "Op. 3": {
+            "Fetal abdomen": 212,
+            "Fetal brain": 640,
+            "Fetal femur": 294,
+            "Fetal thorax": 291,
+            "Maternal cervix": 139,
+            "Other": 1984
+          },
+          "Other": {
+            "Fetal abdomen": 193,
+            "Fetal brain": 720,
+            "Fetal femur": 232,
+            "Fetal thorax": 147,
+            "Maternal cervix": 648,
+            "Other": 1673
+          }
+        },
+        "row_pct": {
+          "Op. 1": {
+            "Fetal abdomen": 24.6132,
+            "Fetal brain": 27.9107,
+            "Fetal femur": 32.4038,
+            "Fetal thorax": 34.1094,
+            "Maternal cervix": 32.4723,
+            "Other": 7.192
+          },
+          "Op. 2": {
+            "Fetal abdomen": 18.4248,
+            "Fetal brain": 28.1048,
+            "Fetal femur": 17.0192,
+            "Fetal thorax": 40.3958,
+            "Maternal cervix": 19.1267,
+            "Other": 6.0052
+          },
+          "Op. 3": {
+            "Fetal abdomen": 29.8172,
+            "Fetal brain": 20.6986,
+            "Fetal femur": 28.2692,
+            "Fetal thorax": 16.9383,
+            "Maternal cervix": 8.5486,
+            "Other": 47.0923
+          },
+          "Other": {
+            "Fetal abdomen": 27.1449,
+            "Fetal brain": 23.2859,
+            "Fetal femur": 22.3077,
+            "Fetal thorax": 8.5565,
+            "Maternal cervix": 39.8524,
+            "Other": 39.7104
+          }
+        }
+      }
+    }
+  },
+  "matching": {
+    "total_files_found": 12400,
+    "detected_extensions": {
+      ".png": 12400
+    },
+    "detected_subfolders": {
+      ".": 12400
+    },
+    "matched_rows": 12400,
+    "ambiguous_matches_count": 0,
+    "ambiguous_matches_examples": [],
+    "missing_image_rows_count": 0,
+    "missing_image_rows_examples": [],
+    "orphan_image_files_count": 0,
+    "orphan_image_files_examples": []
+  },
+  "images": {
+    "inspected_count": 12400,
+    "corrupted_count": 0,
+    "width": {
+      "min": 280,
+      "median": 959.0,
+      "max": 1605
+    },
+    "height": {
+      "min": 196,
+      "median": 661.0,
+      "max": 787
+    },
+    "mode_counts": {
+      "L": 12355,
+      "RGBA": 45
+    },
+    "distinct_resolutions_count": 73,
+    "top_10_resolutions": [
+      {
+        "width": 959,
+        "height": 661,
+        "count": 4633
+      },
+      {
+        "width": 640,
+        "height": 392,
+        "count": 2730
+      },
+      {
+        "width": 1137,
+        "height": 787,
+        "count": 1258
+      },
+      {
+        "width": 961,
+        "height": 663,
+        "count": 1001
+      },
+      {
+        "width": 740,
+        "height": 448,
+        "count": 810
+      },
+      {
+        "width": 692,
+        "height": 480,
+        "count": 393
+      },
+      {
+        "width": 768,
+        "height": 519,
+        "count": 250
+      },
+      {
+        "width": 647,
+        "height": 381,
+        "count": 235
+      },
+      {
+        "width": 959,
+        "height": 496,
+        "count": 214
+      },
+      {
+        "width": 869,
+        "height": 601,
+        "count": 191
+      }
+    ]
+  }
+}

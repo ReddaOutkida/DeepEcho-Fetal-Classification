@@ -1,0 +1,19 @@
+split,Plane,images,distinct_patients,split_pct,global_pct,abs_diff_pp
+train,Fetal abdomen,503,418,5.6651,5.7339,0.0688
+train,Fetal brain,2184,765,24.5974,24.9355,0.3381
+train,Fetal femur,736,534,8.2892,8.3871,0.0979
+train,Fetal thorax,1228,530,13.8304,13.8548,0.0245
+train,Maternal cervix,1191,669,13.4137,13.1129,0.3008
+train,Other,3037,516,34.2043,33.9758,0.2285
+val,Fetal abdomen,120,97,6.5041,5.7339,0.7702
+val,Fetal brain,487,169,26.3957,24.9355,1.4602
+val,Fetal femur,173,120,9.3767,8.3871,0.9896
+val,Fetal thorax,253,117,13.7127,13.8548,0.1421
+val,Maternal cervix,230,128,12.4661,13.1129,0.6468
+val,Other,582,112,31.5447,33.9758,2.4311
+test,Fetal abdomen,88,80,5.2506,5.7339,0.4833
+test,Fetal brain,421,148,25.1193,24.9355,0.1838
+test,Fetal femur,131,100,7.8162,8.3871,0.5709
+test,Fetal thorax,237,108,14.1408,13.8548,0.286
+test,Maternal cervix,205,120,12.2315,13.1129,0.8814
+test,Other,594,106,35.4415,33.9758,1.4657

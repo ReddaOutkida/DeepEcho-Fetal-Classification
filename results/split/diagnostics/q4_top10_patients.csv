@@ -1,0 +1,11 @@
+Patient_num,split,images,classes
+792,train,88,"{'Other': 71, 'Maternal cervix': 12, 'Fetal thorax': 3, 'Fetal brain': 1, 'Fetal femur': 1}"
+789,train,80,"{'Other': 64, 'Fetal thorax': 7, 'Maternal cervix': 3, 'Fetal brain': 3, 'Fetal femur': 2, 'Fetal abdomen': 1}"
+790,train,63,"{'Other': 47, 'Maternal cervix': 6, 'Fetal brain': 5, 'Fetal thorax': 4, 'Fetal femur': 1}"
+793,train,62,"{'Other': 48, 'Maternal cervix': 10, 'Fetal brain': 2, 'Fetal abdomen': 1, 'Fetal thorax': 1}"
+830,train,62,"{'Other': 49, 'Maternal cervix': 6, 'Fetal brain': 3, 'Fetal thorax': 3, 'Fetal femur': 1}"
+43,test,55,{'Other': 55}
+795,train,51,"{'Other': 41, 'Maternal cervix': 4, 'Fetal femur': 2, 'Fetal brain': 2, 'Fetal abdomen': 1, 'Fetal thorax': 1}"
+771,train,51,"{'Other': 40, 'Maternal cervix': 4, 'Fetal brain': 3, 'Fetal thorax': 2, 'Fetal abdomen': 1, 'Fetal femur': 1}"
+835,train,48,"{'Other': 37, 'Fetal thorax': 4, 'Fetal brain': 3, 'Maternal cervix': 3, 'Fetal femur': 1}"
+39,train,47,{'Other': 47}

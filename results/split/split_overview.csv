@@ -1,0 +1,4 @@
+split,images,patients,pct_total_images
+train,8879,1278,71.6048
+val,1845,258,14.879
+test,1676,256,13.5161

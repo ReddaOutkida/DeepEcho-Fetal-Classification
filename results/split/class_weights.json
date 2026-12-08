@@ -1,0 +1,19 @@
+{
+  "classes": [
+    "Fetal abdomen",
+    "Fetal brain",
+    "Fetal femur",
+    "Fetal thorax",
+    "Maternal cervix",
+    "Other"
+  ],
+  "weights": {
+    "Fetal abdomen": 2.060933,
+    "Fetal brain": 0.474656,
+    "Fetal femur": 1.408491,
+    "Fetal thorax": 0.844177,
+    "Maternal cervix": 0.870403,
+    "Other": 0.34134
+  },
+  "mean": 0.9999999999999999
+}

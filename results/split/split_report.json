@@ -1,0 +1,235 @@
+{
+  "overview": [
+    {
+      "split": "train",
+      "images": 8879,
+      "patients": 1278,
+      "pct_total_images": 71.6048
+    },
+    {
+      "split": "val",
+      "images": 1845,
+      "patients": 258,
+      "pct_total_images": 14.879
+    },
+    {
+      "split": "test",
+      "images": 1676,
+      "patients": 256,
+      "pct_total_images": 13.5161
+    }
+  ],
+  "class_balance": [
+    {
+      "split": "train",
+      "Plane": "Fetal abdomen",
+      "images": 503,
+      "distinct_patients": 418,
+      "split_pct": 5.6651,
+      "global_pct": 5.7339,
+      "abs_diff_pp": 0.0688
+    },
+    {
+      "split": "train",
+      "Plane": "Fetal brain",
+      "images": 2184,
+      "distinct_patients": 765,
+      "split_pct": 24.5974,
+      "global_pct": 24.9355,
+      "abs_diff_pp": 0.3381
+    },
+    {
+      "split": "train",
+      "Plane": "Fetal femur",
+      "images": 736,
+      "distinct_patients": 534,
+      "split_pct": 8.2892,
+      "global_pct": 8.3871,
+      "abs_diff_pp": 0.0979
+    },
+    {
+      "split": "train",
+      "Plane": "Fetal thorax",
+      "images": 1228,
+      "distinct_patients": 530,
+      "split_pct": 13.8304,
+      "global_pct": 13.8548,
+      "abs_diff_pp": 0.0245
+    },
+    {
+      "split": "train",
+      "Plane": "Maternal cervix",
+      "images": 1191,
+      "distinct_patients": 669,
+      "split_pct": 13.4137,
+      "global_pct": 13.1129,
+      "abs_diff_pp": 0.3008
+    },
+    {
+      "split": "train",
+      "Plane": "Other",
+      "images": 3037,
+      "distinct_patients": 516,
+      "split_pct": 34.2043,
+      "global_pct": 33.9758,
+      "abs_diff_pp": 0.2285
+    },
+    {
+      "split": "val",
+      "Plane": "Fetal abdomen",
+      "images": 120,
+      "distinct_patients": 97,
+      "split_pct": 6.5041,
+      "global_pct": 5.7339,
+      "abs_diff_pp": 0.7702
+    },
+    {
+      "split": "val",
+      "Plane": "Fetal brain",
+      "images": 487,
+      "distinct_patients": 169,
+      "split_pct": 26.3957,
+      "global_pct": 24.9355,
+      "abs_diff_pp": 1.4602
+    },
+    {
+      "split": "val",
+      "Plane": "Fetal femur",
+      "images": 173,
+      "distinct_patients": 120,
+      "split_pct": 9.3767,
+      "global_pct": 8.3871,
+      "abs_diff_pp": 0.9896
+    },
+    {
+      "split": "val",
+      "Plane": "Fetal thorax",
+      "images": 253,
+      "distinct_patients": 117,
+      "split_pct": 13.7127,
+      "global_pct": 13.8548,
+      "abs_diff_pp": 0.1421
+    },
+    {
+      "split": "val",
+      "Plane": "Maternal cervix",
+      "images": 230,
+      "distinct_patients": 128,
+      "split_pct": 12.4661,
+      "global_pct": 13.1129,
+      "abs_diff_pp": 0.6468
+    },
+    {
+      "split": "val",
+      "Plane": "Other",
+      "images": 582,
+      "distinct_patients": 112,
+      "split_pct": 31.5447,
+      "global_pct": 33.9758,
+      "abs_diff_pp": 2.4311
+    },
+    {
+      "split": "test",
+      "Plane": "Fetal abdomen",
+      "images": 88,
+      "distinct_patients": 80,
+      "split_pct": 5.2506,
+      "global_pct": 5.7339,
+      "abs_diff_pp": 0.4833
+    },
+    {
+      "split": "test",
+      "Plane": "Fetal brain",
+      "images": 421,
+      "distinct_patients": 148,
+      "split_pct": 25.1193,
+      "global_pct": 24.9355,
+      "abs_diff_pp": 0.1838
+    },
+    {
+      "split": "test",
+      "Plane": "Fetal femur",
+      "images": 131,
+      "distinct_patients": 100,
+      "split_pct": 7.8162,
+      "global_pct": 8.3871,
+      "abs_diff_pp": 0.5709
+    },
+    {
+      "split": "test",
+      "Plane": "Fetal thorax",
+      "images": 237,
+      "distinct_patients": 108,
+      "split_pct": 14.1408,
+      "global_pct": 13.8548,
+      "abs_diff_pp": 0.286
+    },
+    {
+      "split": "test",
+      "Plane": "Maternal cervix",
+      "images": 205,
+      "distinct_patients": 120,
+      "split_pct": 12.2315,
+      "global_pct": 13.1129,
+      "abs_diff_pp": 0.8814
+    },
+    {
+      "split": "test",
+      "Plane": "Other",
+      "images": 594,
+      "distinct_patients": 106,
+      "split_pct": 35.4415,
+      "global_pct": 33.9758,
+      "abs_diff_pp": 1.4657
+    }
+  ],
+  "operator_counts": {
+    "Op. 1": {
+      "test": 369,
+      "train": 2119,
+      "val": 304
+    },
+    "Op. 2": {
+      "test": 314,
+      "train": 1722,
+      "val": 399
+    },
+    "Op. 3": {
+      "test": 391,
+      "train": 2697,
+      "val": 472
+    },
+    "Other": {
+      "test": 602,
+      "train": 2341,
+      "val": 670
+    }
+  },
+  "brain_plane_counts": {
+    "Not A Brain": {
+      "test": 1255,
+      "train": 6695,
+      "val": 1358
+    },
+    "Other": {
+      "test": 20,
+      "train": 111,
+      "val": 12
+    },
+    "Trans-cerebellum": {
+      "test": 106,
+      "train": 495,
+      "val": 113
+    },
+    "Trans-thalamic": {
+      "test": 218,
+      "train": 1154,
+      "val": 266
+    },
+    "Trans-ventricular": {
+      "test": 77,
+      "train": 424,
+      "val": 96
+    }
+  }
+}

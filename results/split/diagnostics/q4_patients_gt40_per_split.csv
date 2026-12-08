@@ -1,0 +1,4 @@
+split,patients_gt40,images_in_gt40,pct_of_split
+train,17,903,10.17
+val,1,47,2.55
+test,2,97,5.79

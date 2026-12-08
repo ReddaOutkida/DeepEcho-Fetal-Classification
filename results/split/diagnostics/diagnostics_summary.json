@@ -1,0 +1,381 @@
+{
+  "q1": {
+    "distinct_hashes": 11921,
+    "duplicate_groups_gt1": 384,
+    "duplicate_images_in_groups": 863,
+    "cross_split_groups": 0,
+    "cross_split_examples": [],
+    "conflicting_plane_groups": 5,
+    "conflicting_plane_examples": [
+      {
+        "sha256": "5311fc65b92eaa804f45ac79a0ab26ebc401e49e7535f9a0848546d88d5cc726",
+        "count": 2,
+        "n_splits": 1,
+        "n_planes": 2,
+        "n_patients": 1,
+        "names": [
+          "Patient01650_Plane1_1_of_1",
+          "Patient01650_Plane6_1_of_1"
+        ],
+        "splits": [
+          "test"
+        ],
+        "planes": [
+          "Fetal thorax",
+          "Other"
+        ],
+        "patients": [
+          1650
+        ]
+      },
+      {
+        "sha256": "6dc15e5b1c04a0b86d0f3c42bdeaaa8bb16fcc10877381732c2dc51288488277",
+        "count": 2,
+        "n_splits": 1,
+        "n_planes": 2,
+        "n_patients": 1,
+        "names": [
+          "Patient01272_Plane2_1_of_1",
+          "Patient01272_Plane3_3_of_3"
+        ],
+        "splits": [
+          "train"
+        ],
+        "planes": [
+          "Fetal abdomen",
+          "Fetal brain"
+        ],
+        "patients": [
+          1272
+        ]
+      },
+      {
+        "sha256": "78070423bbd5f850199d8f088cf0a7d83f9df46f32581a848e747ad4dfc3ec75",
+        "count": 2,
+        "n_splits": 1,
+        "n_planes": 2,
+        "n_patients": 1,
+        "names": [
+          "Patient01450_Plane2_1_of_1",
+          "Patient01450_Plane6_1_of_1"
+        ],
+        "splits": [
+          "train"
+        ],
+        "planes": [
+          "Fetal abdomen",
+          "Fetal thorax"
+        ],
+        "patients": [
+          1450
+        ]
+      },
+      {
+        "sha256": "8d0bee8fa645ddc361801ad4bfafaeade06b6b6741a553d3d7df5fb663bb5b49",
+        "count": 2,
+        "n_splits": 1,
+        "n_planes": 2,
+        "n_patients": 1,
+        "names": [
+          "Patient01441_Plane2_2_of_2",
+          "Patient01441_Plane1_1_of_6"
+        ],
+        "splits": [
+          "train"
+        ],
+        "planes": [
+          "Fetal abdomen",
+          "Other"
+        ],
+        "patients": [
+          1441
+        ]
+      },
+      {
+        "sha256": "dead1ae1f94250d572415e43230e47661dfeabe7255931f3f7539bb12bf72db6",
+        "count": 2,
+        "n_splits": 1,
+        "n_planes": 2,
+        "n_patients": 1,
+        "names": [
+          "Patient01618_Plane2_1_of_1",
+          "Patient01618_Plane4_1_of_1"
+        ],
+        "splits": [
+          "train"
+        ],
+        "planes": [
+          "Fetal abdomen",
+          "Maternal cervix"
+        ],
+        "patients": [
+          1618
+        ]
+      }
+    ],
+    "single_patient_groups": 384,
+    "single_patient_examples": [
+      {
+        "sha256": "013098dbd63b5589883bbbbb1c1cc4ba0af3ffd44612918626f62420699ee35f",
+        "count": 2,
+        "n_splits": 1,
+        "n_planes": 1,
+        "n_patients": 1,
+        "names": [
+          "Patient01347_Plane1_8_of_24",
+          "Patient01347_Plane1_10_of_24"
+        ],
+        "splits": [
+          "test"
+        ],
+        "planes": [
+          "Other"
+        ],
+        "patients": [
+          1347
+        ]
+      },
+      {
+        "sha256": "01694395f63624319facd3b486c2d220b09e5cf66d53a1ec018c655749e144c6",
+        "count": 2,
+        "n_splits": 1,
+        "n_planes": 1,
+        "n_patients": 1,
+        "names": [
+          "Patient00888_Plane3_1_of_3",
+          "Patient00888_Plane3_2_of_3"
+        ],
+        "splits": [
+          "train"
+        ],
+        "planes": [
+          "Fetal brain"
+        ],
+        "patients": [
+          888
+        ]
+      },
+      {
+        "sha256": "03448a6d7618543b901a05ccfd35e3c49d3879480e815d8cf41a64d1e344a00e",
+        "count": 2,
+        "n_splits": 1,
+        "n_planes": 1,
+        "n_patients": 1,
+        "names": [
+          "Patient01649_Plane3_1_of_5",
+          "Patient01649_Plane3_4_of_5"
+        ],
+        "splits": [
+          "train"
+        ],
+        "planes": [
+          "Fetal brain"
+        ],
+        "patients": [
+          1649
+        ]
+      },
+      {
+        "sha256": "03770d64215e033bd6ae8f5a65eb467576235d35fc72457b2d489cc32753145d",
+        "count": 2,
+        "n_splits": 1,
+        "n_planes": 1,
+        "n_patients": 1,
+        "names": [
+          "Patient01678_Plane5_1_of_2",
+          "Patient01678_Plane5_2_of_2"
+        ],
+        "splits": [
+          "train"
+        ],
+        "planes": [
+          "Fetal femur"
+        ],
+        "patients": [
+          1678
+        ]
+      },
+      {
+        "sha256": "038fcc52388d7a70ec89064cb403cf3852ac6fe9219fdfcfd3a4395a8901be1a",
+        "count": 2,
+        "n_splits": 1,
+        "n_planes": 1,
+        "n_patients": 1,
+        "names": [
+          "Patient00832_Plane1_11_of_21",
+          "Patient00832_Plane1_17_of_21"
+        ],
+        "splits": [
+          "test"
+        ],
+        "planes": [
+          "Other"
+        ],
+        "patients": [
+          832
+        ]
+      },
+      {
+        "sha256": "03f203eca179b2aa361b64968e255fa51028ce7aeb07edd779e32bd9f9a173f9",
+        "count": 2,
+        "n_splits": 1,
+        "n_planes": 1,
+        "n_patients": 1,
+        "names": [
+          "Patient00909_Plane5_1_of_2",
+          "Patient00909_Plane5_2_of_2"
+        ],
+        "splits": [
+          "train"
+        ],
+        "planes": [
+          "Fetal femur"
+        ],
+        "patients": [
+          909
+        ]
+      },
+      {
+        "sha256": "051628088459c95922d76b0b8ab0b71eea1671a5d6a89d5965051e4f2415530d",
+        "count": 2,
+        "n_splits": 1,
+        "n_planes": 1,
+        "n_patients": 1,
+        "names": [
+          "Patient01477_Plane5_1_of_2",
+          "Patient01477_Plane5_2_of_2"
+        ],
+        "splits": [
+          "train"
+        ],
+        "planes": [
+          "Fetal femur"
+        ],
+        "patients": [
+          1477
+        ]
+      },
+      {
+        "sha256": "053c726e785ff5cf34e58bca2183895646b98d5c7cb7e9da739f3b134eaa7dbd",
+        "count": 2,
+        "n_splits": 1,
+        "n_planes": 1,
+        "n_patients": 1,
+        "names": [
+          "Patient00909_Plane1_4_of_15",
+          "Patient00909_Plane1_12_of_15"
+        ],
+        "splits": [
+          "train"
+        ],
+        "planes": [
+          "Other"
+        ],
+        "patients": [
+          909
+        ]
+      },
+      {
+        "sha256": "0557966fe6f165f594f10055cd8df0e7acbb9954f193c40dbe0682ddfe343f63",
+        "count": 2,
+        "n_splits": 1,
+        "n_planes": 1,
+        "n_patients": 1,
+        "names": [
+          "Patient01481_Plane1_6_of_35",
+          "Patient01481_Plane1_14_of_35"
+        ],
+        "splits": [
+          "train"
+        ],
+        "planes": [
+          "Other"
+        ],
+        "patients": [
+          1481
+        ]
+      },
+      {
+        "sha256": "0566b75d60d76114921e7fee50bd3b0257e802ea398bdd7b0636e18d4a7b4779",
+        "count": 2,
+        "n_splits": 1,
+        "n_planes": 1,
+        "n_patients": 1,
+        "names": [
+          "Patient01679_Plane4_1_of_9",
+          "Patient01679_Plane4_5_of_9"
+        ],
+        "splits": [
+          "val"
+        ],
+        "planes": [
+          "Maternal cervix"
+        ],
+        "patients": [
+          1679
+        ]
+      }
+    ]
+  },
+  "q7": {
+    "threshold": "modal_frac >= 0.70 AND 20 <= modal_val <= 70 AND pixel_std <= 30.0",
+    "flagged_count": 25,
+    "flagged_pct": 0.2016,
+    "flagged_by_plane": {
+      "Other": 25
+    },
+    "flagged_by_machine": {
+      "Voluson S10": 25
+    },
+    "flagged_rgba_count": 25
+  },
+  "q2_absent_count": 54,
+  "q3": {
+    "total_images": 393,
+    "total_patients": 10,
+    "per_split": {
+      "test": {
+        "images": 117,
+        "patients": 3
+      },
+      "train": {
+        "images": 276,
+        "patients": 7
+      }
+    },
+    "by_plane": {
+      "Other": {
+        "images": 393,
+        "patients": 10
+      }
+    },
+    "by_machine": {
+      "Aloka": {
+        "images": 393,
+        "patients": 10
+      }
+    }
+  },
+  "q4_gt40": [
+    {
+      "split": "train",
+      "patients_gt40": 17,
+      "images_in_gt40": 903,
+      "pct_of_split": 10.17
+    },
+    {
+      "split": "val",
+      "patients_gt40": 1,
+      "images_in_gt40": 47,
+      "pct_of_split": 2.55
+    },
+    {
+      "split": "test",
+      "patients_gt40": 2,
+      "images_in_gt40": 97,
+      "pct_of_split": 5.79
+    }
+  ],
+  "q5_portrait_count": 15,
+  "q6_rgba_total": 45
+}

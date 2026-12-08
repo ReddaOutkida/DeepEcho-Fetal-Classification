@@ -1,0 +1,4 @@
+split,L,RGBA
+train,8849,30
+val,1836,9
+test,1670,6

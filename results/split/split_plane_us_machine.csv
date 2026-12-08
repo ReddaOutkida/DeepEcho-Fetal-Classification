@@ -1,0 +1,19 @@
+split,Plane,Aloka,Other,Voluson E6,Voluson S10
+test,Fetal abdomen,27,4,48,9
+test,Fetal brain,81,18,283,39
+test,Fetal femur,38,10,75,8
+test,Fetal thorax,26,5,192,14
+test,Maternal cervix,92,9,102,2
+test,Other,420,2,60,112
+train,Fetal abdomen,156,22,265,60
+train,Fetal brain,469,66,1476,173
+train,Fetal femur,213,30,444,49
+train,Fetal thorax,226,13,944,45
+train,Maternal cervix,447,58,662,24
+train,Other,2254,9,474,300
+val,Fetal abdomen,29,9,53,29
+val,Fetal brain,90,43,305,49
+val,Fetal femur,43,9,104,17
+val,Fetal thorax,39,11,188,15
+val,Maternal cervix,71,19,133,7
+val,Other,393,5,54,130

@@ -1,0 +1,7 @@
+Plane,min,median,max
+Fetal abdomen,1.4447,1.4508,2.1693
+Fetal brain,1.4447,1.4508,1.9335
+Fetal femur,1.4447,1.4508,1.9335
+Fetal thorax,1.4447,1.4508,2.1693
+Maternal cervix,1.1633,1.4508,2.0394
+Other,0.625,1.6327,2.3702

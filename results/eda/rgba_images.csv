@@ -1,0 +1,46 @@
+Image_name,Plane,US_Machine,Operator,resolution,has_color,alpha_min,alpha_max
+Patient00001_Plane1_1_of_15,Other,Aloka,Other,648x377,True,255,255
+Patient00001_Plane1_2_of_15,Other,Aloka,Other,650x383,True,255,255
+Patient00001_Plane1_8_of_15,Other,Aloka,Other,646x381,True,255,255
+Patient00001_Plane1_9_of_15,Other,Aloka,Other,648x390,True,255,255
+Patient00001_Plane1_10_of_15,Other,Aloka,Other,649x382,True,255,255
+Patient00001_Plane1_11_of_15,Other,Aloka,Other,645x386,True,255,255
+Patient00001_Plane1_12_of_15,Other,Aloka,Other,687x424,True,255,255
+Patient00001_Plane1_13_of_15,Other,Aloka,Other,688x425,True,255,255
+Patient00001_Plane1_14_of_15,Other,Aloka,Other,560x378,True,255,255
+Patient00632_Plane4_1_of_1,Maternal cervix,Aloka,Other,645x489,True,255,255
+Patient00633_Plane4_1_of_1,Maternal cervix,Aloka,Other,748x564,True,255,255
+Patient00634_Plane4_1_of_1,Maternal cervix,Aloka,Other,768x601,True,255,255
+Patient00635_Plane4_1_of_1,Maternal cervix,Aloka,Other,958x661,True,255,255
+Patient00636_Plane4_1_of_1,Maternal cervix,Aloka,Other,955x659,True,255,255
+Patient00637_Plane4_1_of_1,Maternal cervix,Aloka,Other,957x663,True,255,255
+Patient00638_Plane4_1_of_1,Maternal cervix,Aloka,Other,649x499,True,255,255
+Patient00639_Plane4_1_of_1,Maternal cervix,Aloka,Other,787x643,True,255,255
+Patient01275_Plane1_4_of_9,Other,Voluson S10,Other,754x414,True,255,255
+Patient01275_Plane1_6_of_9,Other,Voluson S10,Other,762x448,True,255,255
+Patient01391_Plane1_26_of_26,Other,Voluson S10,Other,756x512,True,255,255
+Patient01397_Plane1_8_of_9,Other,Voluson S10,Other,1059x755,True,255,255
+Patient01398_Plane1_8_of_10,Other,Voluson S10,Other,829x709,False,255,255
+Patient01398_Plane1_10_of_10,Other,Voluson S10,Other,755x513,True,255,255
+Patient01408_Plane1_7_of_15,Other,Voluson S10,Other,759x509,True,255,255
+Patient01438_Plane1_7_of_15,Other,Voluson S10,Other,755x507,True,255,255
+Patient01438_Plane1_10_of_15,Other,Voluson S10,Other,1059x757,True,255,255
+Patient01441_Plane1_5_of_6,Other,Voluson S10,Other,754x506,True,255,255
+Patient01442_Plane1_7_of_22,Other,Voluson S10,Other,1059x753,True,255,255
+Patient01442_Plane1_17_of_22,Other,Voluson S10,Other,855x511,True,255,255
+Patient01445_Plane1_6_of_11,Other,Voluson S10,Other,922x389,True,255,255
+Patient01445_Plane1_7_of_11,Other,Voluson S10,Other,1063x676,True,255,255
+Patient01469_Plane1_2_of_7,Other,Voluson S10,Other,853x513,True,255,255
+Patient01473_Plane1_11_of_30,Other,Voluson S10,Other,911x511,True,255,255
+Patient01507_Plane1_1_of_3,Other,Voluson S10,Other,1063x751,True,255,255
+Patient01507_Plane1_2_of_3,Other,Voluson S10,Other,1063x747,True,255,255
+Patient01530_Plane1_1_of_2,Other,Voluson S10,Other,761x509,True,255,255
+Patient01534_Plane1_3_of_11,Other,Voluson S10,Other,917x513,True,255,255
+Patient01536_Plane1_1_of_4,Other,Voluson S10,Other,1133x593,True,255,255
+Patient01539_Plane1_17_of_25,Other,Voluson S10,Other,911x513,True,255,255
+Patient01539_Plane1_22_of_25,Other,Voluson S10,Other,1059x755,True,255,255
+Patient01543_Plane1_3_of_10,Other,Voluson S10,Other,921x509,True,255,255
+Patient01543_Plane1_5_of_10,Other,Voluson S10,Other,1059x755,True,255,255
+Patient01677_Plane1_5_of_9,Other,Voluson S10,Other,920x482,True,255,255
+Patient01677_Plane1_6_of_9,Other,Voluson S10,Other,1063x730,True,255,255
+Patient01677_Plane1_7_of_9,Other,Voluson S10,Other,1007x714,True,255,255

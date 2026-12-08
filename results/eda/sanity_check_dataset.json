@@ -1,0 +1,73 @@
+{
+  "torch": "2.9.1+cpu",
+  "torchvision": "0.24.1+cpu",
+  "cuda_available": false,
+  "gpu_name": null,
+  "lengths": {
+    "train": 8879,
+    "val": 1845,
+    "test": 1676
+  },
+  "label_counts": {
+    "train": {
+      "Fetal abdomen": 503,
+      "Fetal brain": 2184,
+      "Fetal femur": 736,
+      "Fetal thorax": 1228,
+      "Maternal cervix": 1191,
+      "Other": 3037
+    },
+    "val": {
+      "Fetal abdomen": 120,
+      "Fetal brain": 487,
+      "Fetal femur": 173,
+      "Fetal thorax": 253,
+      "Maternal cervix": 230,
+      "Other": 582
+    },
+    "test": {
+      "Fetal abdomen": 88,
+      "Fetal brain": 421,
+      "Fetal femur": 131,
+      "Fetal thorax": 237,
+      "Maternal cervix": 205,
+      "Other": 594
+    }
+  },
+  "class_weights": {
+    "Fetal abdomen": 2.060933,
+    "Fetal brain": 0.474656,
+    "Fetal femur": 1.408491,
+    "Fetal thorax": 0.844177,
+    "Maternal cervix": 0.870403,
+    "Other": 0.34134
+  },
+  "cache_max_abs_diff": 0,
+  "train_batch": {
+    "shape": [
+      32,
+      3,
+      224,
+      320
+    ],
+    "dtype": "torch.float32",
+    "min": -2.1179039478302,
+    "max": 2.640000104904175,
+    "mean": -1.224751591682434,
+    "std": 0.808280885219574
+  },
+  "eval_batch": {
+    "shape": [
+      32,
+      3,
+      224,
+      320
+    ],
+    "dtype": "torch.float32",
+    "min": -2.1179039478302,
+    "max": 2.640000104904175,
+    "mean": -1.252431035041809,
+    "std": 0.7228699326515198
+  },
+  "local_throughput_img_s": 22.54
+}

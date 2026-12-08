@@ -1,0 +1,32 @@
+# Ignore dataset files while keeping data/raw/.gitkeep tracked
+data/*
+!data/raw/
+data/raw/*
+!data/raw/.gitkeep
+*.zip
+*.npy
+
+# Model checkpoints, TensorRT engines, and build outputs (models/*.onnx and results/ remain tracked)
+*.pt
+models/**/*.pt
+*.pth
+*.engine
+dist/
+
+# Plumbing/smoke runs (keep real experiment runs tracked)
+results/runs/smoke_*/
+results/runs/gpu_smoke*/
+
+# Python, Jupyter, and environment artifacts
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.env
+
+# Assessment PDF (kept locally only)
+docs/*.pdf
+
+# Internal working notes, kept locally only
+AGENT_RULES.md
+JOURNAL_ETAPES.md
+PROBLEMS_LOG.md
