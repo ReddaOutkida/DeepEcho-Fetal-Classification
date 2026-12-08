@@ -5,6 +5,7 @@ import hashlib
 import json
 import subprocess
 import sys
+import tempfile
 import time
 from pathlib import Path
 
@@ -19,6 +20,8 @@ from torch.utils.data import DataLoader
 
 from src.data.dataset import CLASSES, FetalPlanesDataset
 from src.models.factory import build_model
+
+TRT_LOGGER = trt.Logger(trt.Logger.WARNING)
 
 
 def parse_args() -> argparse.Namespace:
@@ -54,67 +57,115 @@ def softmax_np(logits: np.ndarray) -> np.ndarray:
     return exp / np.sum(exp, axis=1, keepdims=True)
 
 
-def build_trt_engine(onnx_path: Path, engine_path: Path, fp16: bool, max_batch: int, workspace_mb: int) -> tuple[trt.ICudaEngine, float, int]:
-    """Parse ONNX and serialize a dynamic-batch TensorRT engine (FP32 or FP16)."""
-    logger = trt.Logger(trt.Logger.WARNING)
-    builder = trt.Builder(logger)
-    network = builder.create_network(0)
-    parser = trt.OnnxParser(network, logger)
-    if not parser.parse(onnx_path.read_bytes()):
-        msgs = "\n".join(str(parser.get_error(i)) for i in range(parser.num_errors))
-        raise RuntimeError(f"ONNX parse failed for {onnx_path}:\n{msgs}")
+def make_fp16_onnx(src_onnx: Path, dst_onnx: Path) -> str:
+    """Convert FP32 ONNX graph to FP16 for strongly-typed TensorRT 11+."""
+    for extra in (["--keep_io_types"], []):
+        cmd = [
+            sys.executable, "-m", "modelopt.onnx.autocast",
+            "--onnx_path", str(src_onnx),
+            "--output_path", str(dst_onnx),
+            "--low_precision_type", "fp16",
+            *extra,
+        ]
+        res = subprocess.run(cmd, capture_output=True, text=True)
+        if res.returncode == 0 and dst_onnx.exists():
+            return "modelopt.onnx.autocast"
+    try:
+        import onnx
+        from onnxconverter_common import float16
 
+        model_fp16 = float16.convert_float_to_float16(onnx.load(str(src_onnx)), keep_io_types=True)
+        onnx.save(model_fp16, str(dst_onnx))
+        return "onnxconverter_common.float16"
+    except Exception as exc:
+        raise RuntimeError(f"Failed to convert ONNX to FP16 via modelopt or onnxconverter_common: {exc}") from exc
+
+
+def build_trt_engine(onnx_path: Path, engine_path: Path, fp16: bool, max_batch: int, workspace_mb: int) -> tuple[trt.ICudaEngine, float, int, str]:
+    """Parse ONNX and serialize a dynamic-batch TensorRT engine (FP32 or FP16)."""
+    builder = trt.Builder(TRT_LOGGER)
+    network = builder.create_network(0)
+    parser = trt.OnnxParser(network, TRT_LOGGER)
     config = builder.create_builder_config()
     config.set_memory_pool_limit(trt.MemoryPoolType.WORKSPACE, workspace_mb << 20)
+
+    precision_mode = "fp32"
+    parse_path = onnx_path
+    tmp_fp16_path: Path | None = None
+
     if fp16:
-        if not builder.platform_has_fast_fp16:
-            raise RuntimeError("Platform reports no fast FP16 support.")
-        config.set_flag(trt.BuilderFlag.FP16)
+        if hasattr(trt.BuilderFlag, "FP16"):
+            config.set_flag(trt.BuilderFlag.FP16)
+            precision_mode = "trt.BuilderFlag.FP16"
+        else:
+            # TensorRT 11+ uses strongly typed networks: cast the ONNX graph to FP16 before parsing.
+            tmp_fp16_path = Path(tempfile.gettempdir()) / f"{onnx_path.stem}_fp16.onnx"
+            if tmp_fp16_path.exists():
+                tmp_fp16_path.unlink()
+            precision_mode = make_fp16_onnx(onnx_path, tmp_fp16_path)
+            parse_path = tmp_fp16_path
 
-    profile = builder.create_optimization_profile()
-    profile.set_shape("image", (1, 3, 224, 320), (32, 3, 224, 320), (max_batch, 3, 224, 320))
-    config.add_optimization_profile(profile)
+    try:
+        if not parser.parse(parse_path.read_bytes()):
+            msgs = "\n".join(str(parser.get_error(i)) for i in range(parser.num_errors))
+            raise RuntimeError(f"ONNX parse failed for {parse_path}:\n{msgs}")
 
-    t0 = time.perf_counter()
-    serialized = builder.build_serialized_network(network, config)
-    build_sec = time.perf_counter() - t0
-    if serialized is None:
-        raise RuntimeError(f"Failed to build TensorRT {'FP16' if fp16 else 'FP32'} engine.")
+        profile = builder.create_optimization_profile()
+        profile.set_shape("image", (1, 3, 224, 320), (32, 3, 224, 320), (max_batch, 3, 224, 320))
+        config.add_optimization_profile(profile)
+
+        t0 = time.perf_counter()
+        serialized = builder.build_serialized_network(network, config)
+        build_sec = time.perf_counter() - t0
+        if serialized is None:
+            raise RuntimeError(f"Failed to build TensorRT {'FP16' if fp16 else 'FP32'} engine.")
+    finally:
+        if tmp_fp16_path is not None and tmp_fp16_path.exists():
+            tmp_fp16_path.unlink()
 
     engine_path.parent.mkdir(parents=True, exist_ok=True)
     raw_bytes = bytes(serialized)
     engine_path.write_bytes(raw_bytes)
-    runtime = trt.Runtime(logger)
+    runtime = trt.Runtime(TRT_LOGGER)
     engine = runtime.deserialize_cuda_engine(raw_bytes)
-    return engine, build_sec, len(raw_bytes)
+    return engine, build_sec, len(raw_bytes), precision_mode
+
+
+def trt_to_torch_dtype(trt_dtype: trt.DataType) -> torch.dtype:
+    """Map TensorRT tensor DataType to PyTorch dtype."""
+    if trt_dtype == trt.float32:
+        return torch.float32
+    if trt_dtype == trt.float16:
+        return torch.float16
+    raise TypeError(f"Unsupported TensorRT I/O dtype: {trt_dtype}")
 
 
 class TrtRunner:
     """Thin TensorRT execution wrapper using PyTorch CUDA device buffers."""
 
     def __init__(self, engine: trt.ICudaEngine, max_batch: int) -> None:
-        assert engine.get_tensor_dtype("image") == trt.float32, "Expected float32 TRT input tensor."
-        assert engine.get_tensor_dtype("logits") == trt.float32, "Expected float32 TRT output tensor."
         self.engine = engine
         self.context = engine.create_execution_context()
-        self.in_buf = torch.empty((max_batch, 3, 224, 320), device="cuda", dtype=torch.float32)
-        self.out_buf = torch.empty((max_batch, len(CLASSES)), device="cuda", dtype=torch.float32)
+        self.in_dtype = trt_to_torch_dtype(engine.get_tensor_dtype("image"))
+        self.out_dtype = trt_to_torch_dtype(engine.get_tensor_dtype("logits"))
+        self.in_buf = torch.empty((max_batch, 3, 224, 320), device="cuda", dtype=self.in_dtype)
+        self.out_buf = torch.empty((max_batch, len(CLASSES)), device="cuda", dtype=self.out_dtype)
 
     def run_gpu(self, x_gpu: torch.Tensor) -> torch.Tensor:
         bs = int(x_gpu.shape[0])
-        self.in_buf[:bs].copy_(x_gpu)
+        self.in_buf[:bs].copy_(x_gpu if x_gpu.dtype == self.in_dtype else x_gpu.to(self.in_dtype))
         self.context.set_input_shape("image", (bs, 3, 224, 320))
         self.context.set_tensor_address("image", self.in_buf.data_ptr())
         self.context.set_tensor_address("logits", self.out_buf.data_ptr())
         stream = torch.cuda.current_stream().cuda_stream
         if not self.context.execute_async_v3(stream_handle=stream):
             raise RuntimeError("TensorRT execute_async_v3 failed.")
-        return self.out_buf[:bs]
+        out = self.out_buf[:bs]
+        return out if self.out_dtype == torch.float32 else out.float()
 
     def run_e2e(self, x_np: np.ndarray) -> np.ndarray:
         x_gpu = torch.from_numpy(x_np).cuda(non_blocking=False)
-        out_gpu = self.run_gpu(x_gpu)
-        return out_gpu.cpu().numpy()
+        return self.run_gpu(x_gpu).cpu().numpy()
 
 
 def bench_latency(fn, warmup: int, iters: int, batch_size: int) -> dict:
@@ -172,7 +223,6 @@ def main() -> None:
     gpu_name = torch.cuda.get_device_name(0)
     print(f"GPU: {gpu_name} | torch={torch.__version__} | ort={ort.__version__} | trt={trt.__version__}")
 
-    # Load checkpoint and ONNX runtime on CUDA.
     ckpt_sha = hashlib.sha256(args.checkpoint.read_bytes()).hexdigest()
     onnx_sha = hashlib.sha256(args.onnx.read_bytes()).hexdigest()
     ckpt = torch.load(args.checkpoint, map_location="cpu", weights_only=False)
@@ -186,11 +236,12 @@ def main() -> None:
 
     fp32_path = args.engine_dir / "fetal_planes_effb0_fp32.engine"
     fp16_path = args.engine_dir / "fetal_planes_effb0_fp16.engine"
-    eng_fp32, build_fp32_s, size_fp32 = build_trt_engine(args.onnx, fp32_path, False, args.max_batch, args.workspace_mb)
-    eng_fp16, build_fp16_s, size_fp16 = build_trt_engine(args.onnx, fp16_path, True, args.max_batch, args.workspace_mb)
+    eng_fp32, build_fp32_s, size_fp32, mode_fp32 = build_trt_engine(args.onnx, fp32_path, False, args.max_batch, args.workspace_mb)
+    eng_fp16, build_fp16_s, size_fp16, mode_fp16 = build_trt_engine(args.onnx, fp16_path, True, args.max_batch, args.workspace_mb)
     trt32 = TrtRunner(eng_fp32, args.max_batch)
     trt16 = TrtRunner(eng_fp16, args.max_batch)
-    print(f"Built TRT FP32 in {build_fp32_s:.2f}s ({size_fp32/1048576:.2f} MiB) | FP16 in {build_fp16_s:.2f}s ({size_fp16/1048576:.2f} MiB)")
+    print(f"TRT FP32 ({mode_fp32}): {build_fp32_s:.2f}s ({size_fp32/1048576:.2f} MiB, I/O={trt32.in_dtype}/{trt32.out_dtype})")
+    print(f"TRT FP16 ({mode_fp16}): {build_fp16_s:.2f}s ({size_fp16/1048576:.2f} MiB, I/O={trt16.in_dtype}/{trt16.out_dtype})")
 
     # Evaluate parity & metrics on VAL ONLY (1,845 images); never touch test here.
     val_ds = FetalPlanesDataset("val", train=False)
@@ -202,8 +253,7 @@ def main() -> None:
     y_true = np.asarray(y_true_list)
 
     def eval_backend(fn) -> np.ndarray:
-        outs = [fn(xb_np) for xb_np in x_batches_np]
-        return np.vstack(outs)
+        return np.vstack([fn(xb_np) for xb_np in x_batches_np])
 
     with torch.no_grad():
         pt_logits = eval_backend(lambda x: model(torch.from_numpy(x).cuda()).cpu().numpy())
@@ -226,7 +276,6 @@ def main() -> None:
             "class_disagreements_vs_pt": int(np.sum(pred != pt_pred)),
         })
 
-    # Latency benchmarks on contiguous val batch shapes (no DataLoader overhead).
     x1_np = np.ascontiguousarray(x_batches_np[0][:1], dtype=np.float32)
     x32_np = np.ascontiguousarray(x_batches_np[0], dtype=np.float32)
     x1_gpu = torch.from_numpy(x1_np).cuda()
@@ -268,8 +317,8 @@ def main() -> None:
         "checkpoint_sha256": ckpt_sha,
         "onnx_sha256": onnx_sha,
         "engines": {
-            "fp32": {"build_seconds": build_fp32_s, "size_bytes": size_fp32},
-            "fp16": {"build_seconds": build_fp16_s, "size_bytes": size_fp16},
+            "fp32": {"build_seconds": build_fp32_s, "size_bytes": size_fp32, "mode": mode_fp32},
+            "fp16": {"build_seconds": build_fp16_s, "size_bytes": size_fp16, "mode": mode_fp16},
         },
         "val_parity": parity_rows,
         "latency": latency_rows,
