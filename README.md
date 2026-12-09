@@ -27,6 +27,9 @@ results/
   export/                     Parité PyTorch vs ONNX Runtime sur validation (CPU)
   benchmark/                  Comparatif GPU Tesla T4 (PyTorch / ORT GPU / TensorRT FP32 & FP16)
   env/                        Environnements Python et pip freeze Kaggle relevés
+reports/
+  report_en.pdf               Rapport technique (2 pages, anglais)
+  report_fr.pdf               Rapport technique (2 pages, français)
 environment.yml               Dépendances épinglées après l'ensemble des runs
 ```
 
@@ -112,3 +115,7 @@ Parité sur `val` (`n = 1 845`) et performances mesurées sur `Tesla T4` (`torch
 | ONNX Runtime GPU | `0.950926` | `5.054e-05` | `0` | `2.352` / `425.1` | `2.260` | `531.3` / `554.8` |
 | TensorRT FP32 (`17.27 MiB`) | `0.950926` | `5.341e-05` | `0` | `3.283` / `304.6` | `2.957` | `744.5` / `825.2` |
 | **TensorRT FP16 (`9.61 MiB`)** | **`0.950926`** | `2.222e-01` | **`0`** | **`1.706` / `586.1`** | **`1.348`** | **`1 628.8` / `2 086.5`** |
+
+## Rapports techniques (2 pages)
+* [Rapport technique — English (`reports/report_en.pdf`)](reports/report_en.pdf)
+* [Rapport technique — Français (`reports/report_fr.pdf`)](reports/report_fr.pdf)

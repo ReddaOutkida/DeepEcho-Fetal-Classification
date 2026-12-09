@@ -24,6 +24,11 @@ __pycache__/
 .env
 NotebookRuns/
 
+# Keep only the two final report PDFs tracked under reports/
+reports/*
+!reports/report_en.pdf
+!reports/report_fr.pdf
+
 # Assessment PDF (kept locally only)
 docs/*.pdf
 

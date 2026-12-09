@@ -1,0 +1,5 @@
+Image_name,true,pred,confidence
+Patient00684_Plane3_2_of_3,Fetal brain,Maternal cervix,0.9999987
+Patient00912_Plane2_1_of_1,Fetal abdomen,Fetal thorax,0.9999678
+Patient00832_Plane2_2_of_2,Fetal abdomen,Fetal thorax,0.9921639
+Patient01646_Plane3_3_of_3,Fetal brain,Fetal abdomen,0.9918784

@@ -1,0 +1,3 @@
+scope,n_correct,mean_conf_correct,n_wrong,mean_conf_wrong
+overall,1606,0.9921553293337484,70,0.8866823202857143
+Voluson E6 true=Other,26,0.8809341026923078,34,0.9073839629411765
